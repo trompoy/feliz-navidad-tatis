@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061027">
+  <title>Un regalo de Navidad para ti</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main>
+    <section id="s1" class="screen active" aria-label="Portada navideña">
+      <header>
+        <h1>Feliz Navidad</h1>
+        <p>En esta noche mágica, cada luz de este árbol se enciende pensando en ti.</p>
+      </header>
+      <svg id="tree" viewBox="0 0 320 400" role="img" aria-label="Árbol de Navidad iluminado"></svg>
+      <button id="start" class="btn" data-go="s2" hidden>Abrir mi regalo</button>
+    </section>
+
+    <section id="s2" class="screen" aria-label="Estrella de los deseos" inert>
+      <button class="back" data-go="s1">Volver</button>
+      <h2>Cada estrella guarda un deseo</h2>
+      <button class="emblem" data-go="s3" aria-label="Tocar la estrella para continuar">
+        <svg viewBox="-100 -100 200 200" aria-hidden="true">
+          <path class="rays" d="M0-98 5-5 98 0 5 5 0 98-5 5-98 0-5-5Z" transform="rotate(45)"/>
+          <path d="M0-78 19-26 74-24 31 10 46 63 0 32-46 63-31 10-74-24-19-26Z"/>
+        </svg>
+      </button>
+      <p>Y esta brilla solo para ti. Tócala con cariño y descubre lo que guarda.</p>
+    </section>
+
+    <section id="s3" class="screen" aria-labelledby="menu-title" inert>
+      <button class="back" data-go="s2">Volver</button>
+      <h2 id="menu-title">Un pequeño recorrido</h2>
+      <p>Hay varias cositas que quiero compartir contigo.</p>
+      <div class="cards">
+        <button class="card" data-go="s4"><span aria-hidden="true">✉</span><b>01. Entre líneas...</b><small>Abrir</small></button>
+        <button class="card" data-go="s5"><span aria-hidden="true">❖</span><b>02. Momentos que guardo</b><small>Abrir</small></button>
+        <button class="card" data-go="s6"><span aria-hidden="true">✦</span><b>03. Un deseo para ti</b><small>Abrir</small></button>
+        <button class="card" data-go="s7"><span aria-hidden="true">🎁︎</span><b>04. Una sorpresa especial</b><small>Abrir</small></button>
+      </div>
+      <p id="notice" role="status"></p>
+    </section>
+
+    <section id="s4" class="screen" aria-labelledby="lines-title" inert>
+      <button class="back" data-go="s3">Menú</button>
+      <h2 id="lines-title">Entre líneas...</h2>
+      <p>Hay pequeños detalles que merecen ser descubiertos.</p>
+      <div class="gifts"></div>
+    </section>
+
+    <section id="s5" class="screen" aria-labelledby="album-title" inert>
+      <button class="back" data-go="s3">Menú</button>
+      <h2 id="album-title">Momentos que guardo</h2>
+      <p class="note">Hay momentos que parecen pequeños cuando suceden, pero que con el tiempo se convierten en recuerdos muy especiales. Estos son algunos de los que guardo con cariño.</p>
+      <h3>Recuerdos del cole</h3>
+      <div class="album" id="cole"></div>
+      <h3>Pequeños detalles</h3>
+      <div class="album soft" id="detalles"></div>
+      <p class="note">Quizás para ti fueron momentos cotidianos, pero yo guardo algunos de ellos con muchísimo cariño. Gracias por formar parte de esos recuerdos.</p>
+      <button class="btn" data-go="s3">Volver al menú</button>
+    </section>
+
+    <section id="s6" class="screen" aria-label="Un deseo para ti" inert>
+      <button class="back" data-go="s3">Menú</button>
+      <div class="w-lights" aria-hidden="true"></div>
+
+      <div class="w-step">
+        <h2>Hay deseos que no necesitan envolverse para convertirse en un regalo...</h2>
+        <button class="btn" data-step="1">Descubrir mi deseo</button>
+      </div>
+
+      <div class="w-step" hidden>
+        <h2>Hay personas que son luz</h2>
+        <article class="w-paper w-poem"><p><span style="animation-delay:0.00s">Hay personas que llegan sin hacer ruido,</span><span style="animation-delay:0.18s">y sin darse cuenta iluminan el camino.</span><span style="animation-delay:0.36s">Personas que, entre risas y días cualquiera,</span><span style="animation-delay:0.54s">terminan convirtiendo instantes en recuerdos que perduran.</span></p>
+<p><span style="animation-delay:0.72s">Quizás no sepan lo especiales que son,</span><span style="animation-delay:0.90s">ni cuánto bien puede hacer su presencia,</span><span style="animation-delay:1.08s">pero hay sonrisas que se quedan en la memoria</span><span style="animation-delay:1.26s">y personas que dejan huellas sin siquiera intentarlo.</span></p>
+<p><span style="animation-delay:1.44s">Y si pudiera pedir algo esta Navidad,</span><span style="animation-delay:1.62s">no pediría grandes cosas ni milagros,</span><span style="animation-delay:1.80s">solo que la vida te regale motivos para sonreír,</span><span style="animation-delay:1.98s">que nunca te falten sueños por cumplir</span><span style="animation-delay:2.16s">y que siempre encuentres luz incluso en los días grises.</span></p>
+<p><span style="animation-delay:2.34s">Porque hay personas que merecen cosas bonitas,</span><span style="animation-delay:2.52s">y tú eres una de ellas.</span></p>
+</article>
+      </div>
+
+      <div class="w-step" hidden>
+        <h2>Unas palabras para ti</h2>
+        <button class="w-envelope" aria-label="Abrir el sobre"><i class="w-flap"></i><i class="w-seal">✦</i></button>
+        <p class="w-hint">Toca el sello para abrirlo</p>
+        <article class="w-paper w-letter" tabindex="-1" hidden><p>Quería dejarte unas palabritas en este pequeño rincón que preparé especialmente para ti.</p>
+<p>Quizás no te imaginas cuánto tiempo, dedicación e ilusión puse en esta página. Cada detalle fue pensado con cariño, porque quería regalarte algo diferente, algo que pudieras descubrir, disfrutar y recordar. Y sí, lo hice solamente para ti, porque te quiero mucho y quería que esta Navidad tuvieras una pequeña sorpresa.</p>
+<p>A veces no hace falta que sucedan cosas extraordinarias para que alguien se convierta en parte de nuestros recuerdos más bonitos. Me alegra haber compartido contigo tantos momentos, conversaciones y pequeñas ocurrencias que todavía guardo con muchísimo cariño.</p>
+<p>Sabes, como hombre me gusta mirar hacia el futuro y no quedarme viviendo en el pasado. No sé qué caminos nos tenga preparada la vida, pero sí sé que me gustaría que siguieras formando parte de ese futuro, quizás de una manera diferente, quién sabe, incluso mejor de lo que alguna vez fue. No quiero adelantarme a nada, simplemente dejar que las cosas encuentren su momento.</p>
+<p>Y si soy sincero, últimamente hay días en los que las cosas no se sienten tan bonitas como antes, pero sigo creyendo que todavía quedan momentos maravillosos por vivir, historias por escribir y sonrisas por compartir.</p>
+<p>Y entonces recuerdo que Disney no nos mintió cuando nos enseñó que, a pesar de todo, siempre podemos encontrar nuestro final feliz. Quizás el mío no sea un castillo ni un cuento perfecto, sino tener la suerte de coincidir con personas como tú, compartir nuevas risas, crear más recuerdos y saber que, de alguna manera, sigues formando parte de mi historia.</p>
+<p>Porque a veces nuestro final feliz no es un lugar ni una historia de película, sino esas personas que hacen más bonito el camino. Y tú eres una de esas personas para mí. ❤️</p>
+<p>Deseo que sigas creciendo, cumpliendo tus sueños, descubriendo nuevos caminos y encontrando motivos para sonreír.</p>
+<p>Disfruta mucho esta Navidad, rodéate de personas que te hagan bien y nunca olvides lo valiosa que eres.</p>
+<p>Gracias por coincidir conmigo en esta parte del camino.</p>
+<p class="w-sign">Con mucho cariño. ❤️</p><i class="w-seal">✦</i></article>
+      </div>
+
+      <div class="w-step" hidden>
+        <h2>Hay algo más que quería compartir contigo...</h2>
+        <div class="w-frame">
+          <div class="w-screen">
+            <video playsinline preload="metadata"></video>
+            <div class="w-cover"><button class="w-play" aria-label="Reproducir video">▶</button><span>Para ti, esta Navidad</span></div>
+          </div>
+          <div class="w-controls">
+            <button class="w-toggle">Reproducir</button>
+            <button class="w-mute">Silenciar</button>
+            <input class="w-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volumen">
+          </div>
+        </div>
+        <button class="btn w-finish">Ver el final</button>
+        <p class="w-end" hidden>✦ ✧ ✦<br>Que esta Navidad te recuerde lo bonito que es sonreír, soñar y seguir descubriendo todo lo bueno que la vida tiene preparado para ti y para que veas cuantos has crecdio en edad y en la gran mujer hecha y derecha que te estas convirtiendo .<br>✧ ✦ ✧</p>
+      </div>
+
+      <nav class="w-nav" aria-label="Apartados" hidden>
+        <button class="w-prev">‹ Anterior</button>
+        <span aria-live="polite"></span>
+        <button class="w-next">Siguiente ›</button>
+      </nav>
+    </section>
+
+    <section id="s7" class="screen" aria-labelledby="z-title" inert>
+      <button class="back" data-go="s3">Menú</button>
+      <h2 id="z-title">Una sorpresa especial</h2>
+      <div class="z-intro">
+        <p>disfrutalo, con mucho cariño tu gran amigo y el unico SEBAS ❤️🎄</p>
+        <button class="btn z-discover">Descubrir mis recuerdos</button>
+      </div>
+      <div class="z-list" hidden></div>
+    </section>
+
+    <section id="s8" class="screen" aria-labelledby="f-title" inert>
+      <button class="back" data-go="s7">Volver</button>
+      <svg id="f-tree" viewBox="0 0 320 400" role="img" aria-label="Árbol de Navidad que se decora solo"></svg>
+      <h2 id="f-title" class="f-title">Feliz Navidad, Tati ❤️</h2>
+    </section>
+  </main>
+
+  <dialog id="photo" aria-label="Fotografía ampliada">
+    <figure class="stamp"><img alt=""><figcaption></figcaption></figure>
+    <button class="btn">Cerrar</button>
+  </dialog>
+
+  <dialog id="letter" aria-labelledby="letter-title">
+    <h3 id="letter-title"></h3>
+    <p></p>
+    <button class="btn">Volver a los regalos</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
