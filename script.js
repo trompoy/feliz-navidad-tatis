@@ -487,4 +487,5 @@ photo.querySelector('.btn').addEventListener('click', () => photo.close());
       if (document.getElementById('s8').classList.contains('active')) burst(innerWidth / 2, innerHeight / 4, 150);
     }, 6400);
   });
+  <script data-goatcounter="https://seba.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 })();
